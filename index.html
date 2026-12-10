@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Green Leaf Cafe — The Art of Slow Living</title>
+<meta name="claude:search" content="A multi-page dark luxury café website for Green Leaf Cafe with a cinematic 3D espresso cup scene, editorial menu, gallery, reservation and contact pages. Oxblood, ivory and champagne gold palette. Similar to a luxury hospitality brand site. All content is demonstration content.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--ox:#27151C;--ob:#171513;--iv:#EEE6D9;--au:#B89A70;--es:#39251D;--gr:#B9B1A7;--bg:var(--ob);--fg:var(--iv);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--ob)}
+*{box-sizing:border-box;margin:0}body{background:var(--ob);color:var(--iv);font:300 16px/1.7 Jost,system-ui,sans-serif;overflow-x:hidden}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;line-height:.92;letter-spacing:-.01em}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity .8s}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;transition:.5s}
+nav.s{background:rgba(23,21,19,.92);backdrop-filter:blur(10px);padding:12px 5vw}
+.logo{font:500 18px 'Cormorant Garamond',serif;letter-spacing:.35em;color:var(--iv);text-decoration:none}
+.links{display:flex;gap:34px}.links a,.res{color:var(--iv);text-decoration:none;font-size:12px;letter-spacing:.22em;text-transform:uppercase;position:relative}
+.links a:after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:var(--au);transition:.4s}.links a:hover:after,.links a.on:after{width:100%}
+.res{border:1px solid var(--au);padding:11px 20px;color:var(--au);transition:.3s}.res:hover{background:var(--au);color:var(--ob)}
+.bg{display:none;background:none;border:0;color:var(--iv);font-size:12px;letter-spacing:.2em}
+main{position:relative;z-index:1}.pg{display:none;min-height:100vh}.pg.on{display:block}
+.pad{padding:140px 6vw 90px}.lbl{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--au)}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;text-transform:uppercase;line-height:.9}
+h1{font-size:clamp(54px,9vw,150px)}h2{font-size:clamp(38px,6vw,96px)}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;max-width:780px}
+.hero p{margin:26px 0 34px;color:var(--gr);max-width:420px}
+.btn{display:inline-block;border:1px solid var(--au);background:none;color:var(--iv);padding:15px 28px;margin:0 12px 12px 0;font:400 12px Jost;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .2s,background .3s}
+.btn.f{background:var(--au);color:var(--ob)}.btn:hover{background:var(--au);color:var(--ob)}
+.light{background:var(--iv);color:var(--ob)}.light .lbl{color:#7a6340}.ox{background:var(--ox)}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;align-items:center}
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--es),var(--ox) 60%,#0e0c0b);min-height:300px}
+.ph:before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 30% 25%,rgba(184,154,112,.35),transparent 45%);transition:transform 1.2s}.ph:hover:before{transform:scale(1.2) translate(6%,6%)}
+.ph span{position:absolute;left:16px;bottom:12px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--au)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px 26px;margin:40px 0}.tabs button{background:none;border:0;border-bottom:1px solid transparent;color:var(--gr);font:400 12px Jost;letter-spacing:.2em;text-transform:uppercase;padding:6px 0;cursor:pointer}.tabs button.on{color:var(--au);border-color:var(--au)}
+.items{display:grid;grid-template-columns:repeat(12,1fr);gap:40px 28px}
+.it{grid-column:span 5}.it:nth-child(odd){grid-column:2/span 5}.it:nth-child(even){grid-column:7/span 5;margin-top:70px}
+.it h3{font:300 32px 'Cormorant Garamond',serif;margin-top:16px;display:flex;justify-content:space-between}.it small{color:var(--au);letter-spacing:.2em;text-transform:uppercase;font-size:10px}.it p{color:var(--gr);font-size:14px}
+.big{font-size:clamp(60px,14vw,220px);color:transparent;-webkit-text-stroke:1px var(--au);white-space:nowrap;margin:40px 0;overflow:hidden}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}.gal .ph{transition:clip-path 1s}
+form{display:grid;gap:22px;max-width:620px}input,select,textarea{background:transparent;border:0;border-bottom:1px solid var(--gr);color:inherit;font:300 16px Jost;padding:12px 0;width:100%;outline:0}input:focus,select:focus,textarea:focus{border-color:var(--au)}select option{background:var(--ob)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:22px}.ok{display:none;border:1px solid var(--au);padding:40px;max-width:620px}
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+#ld{position:fixed;inset:0;background:var(--ob);z-index:50;display:flex;align-items:center;justify-content:center;font:300 clamp(22px,4vw,44px) 'Cormorant Garamond',serif;letter-spacing:.5em;color:var(--au)}
+footer{padding:50px 6vw;border-top:1px solid #3a332d;font-size:12px;color:var(--gr);position:relative;z-index:1;background:var(--ob)}
+@media(max-width:820px){.links,.res{display:none}.bg{display:block}.split{grid-template-columns:1fr}.it,.it:nth-child(n){grid-column:1/-1;margin-top:0}.gal>*{grid-column:1/-1!important}.r2{grid-template-columns:1fr}
+.links.o{display:flex;position:fixed;inset:0;background:var(--ox);flex-direction:column;justify-content:center;align-items:center;gap:30px}.links.o a{font:300 40px 'Cormorant Garamond',serif;text-transform:none;letter-spacing:.05em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+.tile{position:relative;overflow:hidden;aspect-ratio:4/3;background:radial-gradient(circle at 30% 25%,#5a3a2a,#27151C 60%,#0e0c0b)}.tile svg,.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s}.tile:hover svg,.tile:hover img{transform:scale(1.08)}.tile.t{aspect-ratio:auto}
+.ph .tile,.ph>svg{position:absolute;inset:0;width:100%;height:100%}.ph>span{z-index:2}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.cards .c{border:1px solid #3a332d;padding:0 0 26px;transition:transform .5s,border-color .5s}.cards .c:hover{transform:translateY(-8px);border-color:var(--au)}.cards h3{font:300 30px 'Cormorant Garamond',serif;margin:20px 24px 8px}.cards p{margin:0 24px;color:var(--gr);font-size:14px}
+.err{color:#e0a38f;font-size:13px;display:none}.pr{color:var(--au);font:300 22px 'Cormorant Garamond',serif}
+@media(max-width:820px){.cards{grid-template-columns:1fr}}
+</style></head><body>
+<div id="ld">GREEN LEAF CAFE</div>
+<canvas id="gl"></canvas>
+<nav id="nv"><a class="logo" href="#home">GREEN LEAF CAFE</a>
+<div class="links" id="lk"><a href="#home">Home</a><a href="#story">Our Story</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#experience">Experience</a></div>
+<a class="res" href="#reserve">Reserve a Table</a><button class="bg" id="bg">MENU</button></nav>
+<main>
+<section class="pg" id="home">
+<div class="hero"><div class="lbl">An experience beyond coffee</div><h1>The art of slow living.</h1>
+<p>Exceptional flavours. Beautiful spaces. Moments worth remembering.</p>
+<div><a class="btn f mag" href="#menu">Discover Our Menu</a><a class="btn mag" href="#experience">Explore The Experience</a></div></div>
+<div class="ox pad"><div class="split"><div class="rv"><div class="lbl">Signature introduction</div><h2>Not just a cafe. A state of mind.</h2></div>
+<div class="ph rv" style="min-height:420px"><span>Photography slot · interior</span></div></div>
+<p class="rv" style="max-width:520px;margin-top:40px;color:var(--gr)">[Editable story placeholder — replace with the café’s own words once confirmed.]</p></div>
+<div class="light pad"><div class="lbl">Campaign</div><div class="big" style="-webkit-text-stroke-color:#7a6340">MOMENTS</div><h2 class="rv">Made for the moments between everything.</h2>
+<div class="gal" style="margin-top:50px"><div class="ph" style="grid-column:1/span 7;min-height:380px"><span>Espresso pour</span></div><div class="ph" style="grid-column:8/span 5;min-height:380px"><span>Plated dessert</span></div><div class="ph" style="grid-column:3/span 8;min-height:300px"><span>Coffee on marble</span></div></div></div>
+<div id="homeX"></div>
+</section>
+<section class="pg" id="story"><div class="pad"><div class="lbl">Our Story</div><h1 class="rv">Slow, by design.</h1>
+<div class="split" style="margin-top:70px"><div class="ph rv" style="min-height:520px"><span>Photography slot · founders / space</span></div>
+<div class="rv"><h2>Editable chapter one</h2><p style="margin-top:26px;color:var(--gr)">Placeholder narrative. No business history has been verified, so this text is intentionally generic: replace it with the café’s real story, founders, sourcing and philosophy.</p></div></div></div></section>
+<section class="pg" id="menu"><div class="pad"><div class="lbl">Demonstration content · sample dishes and prices</div><h1>A menu worth discovering.</h1>
+<div class="tabs" id="tabs"></div><div class="items" id="items"></div></div></section>
+<section class="pg" id="gallery"><div class="pad"><div class="lbl">Gallery</div><h1>Seen, slowly.</h1>
+<div class="gal" id="gl2" style="margin-top:60px"></div></div></section>
+<section class="pg" id="experience"><div class="pad" style="text-align:center;padding-top:60vh"><div class="lbl">Move your cursor · scroll to turn the scene</div>
+<h2 style="margin-top:20px">The experience is in the details.</h2><p style="color:var(--gr);margin-top:20px">Procedural Three.js geometry: ceramic, chrome, glass, steam and particles.</p><div style="height:70vh"></div></div></section>
+<section class="pg ox" id="reserve"><div class="pad"><div class="lbl">Reservations</div><h2 style="margin-bottom:50px">Reserve a table.</h2>
+<form id="rf"><div class="r2"><input required placeholder="Name"><input required type="email" placeholder="Email"></div>
+<div class="r2"><input type="tel" placeholder="Phone"><select><option>2 guests</option><option>1 guest</option><option>3 guests</option><option>4 guests</option><option>5+ guests</option></select></div>
+<div class="r2"><input required type="date"><input required type="time"></div><textarea rows="3" placeholder="Special requests"></textarea>
+<button class="btn f" style="justify-self:start">Request a table</button></form>
+<div class="ok" id="rok"><div class="lbl">Frontend demo</div><h2 style="font-size:44px;margin:14px 0">Thank you.</h2><p style="color:var(--gr)">Nothing was sent or booked. This form is ready to connect to a future booking backend.</p></div></div></section>
+<section class="pg" id="contact"><div class="pad"><div class="lbl">Contact</div><h1>Say hello.</h1>
+<div class="split" style="margin-top:60px;align-items:start"><form id="cf"><input required placeholder="Name"><input required type="email" placeholder="Email"><textarea rows="4" required placeholder="Message"></textarea><button class="btn f" style="justify-self:start">Send enquiry</button><p id="cok" style="display:none;color:var(--au)">Demo only — your message was not sent.</p></form>
+<div style="color:var(--gr)"><p>Location: [placeholder]</p><p>Hours: [placeholder]</p><p>Phone: [placeholder]</p><p>Email: [placeholder]</p><p>Social: [Instagram] · [Facebook]</p><div class="ph" style="min-height:240px;margin-top:30px"><span>Map placeholder</span></div></div></div></div></section>
+</main>
+<footer>© Green Leaf Cafe · Demonstration website · All content is placeholder</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+/* EDITABLE DEMO MENU DATA — sample items and prices only */
+const MENU=[
+["Signature Coffee","Green Leaf Reserve","Slow-extracted single origin, brown sugar crema.",9],
+["Signature Coffee","Gold Cortado","Velvet milk, a whisper of cardamom.",7],
+["Espresso Collection","Ristretto","Short, dense, dark chocolate finish.",5],
+["Espresso Collection","Doppio","Double shot, pulled with intention.",6],
+["Cold Creations","Smoked Cold Brew","Eighteen-hour steep over oak smoke.",8],
+["Cold Creations","Espresso Tonic","Bright, bitter, effervescent.",8],
+["Handcrafted Beverages","Ivory Chai","Spiced black tea, steamed oat milk.",7],
+["Handcrafted Beverages","Hot Chocolate Noir","Single-estate cacao, sea salt.",8],
+["Desserts","Oxblood Tart","Cherry, dark chocolate, gold leaf.",12],
+["Desserts","Marble Mille-feuille","Vanilla cream, caramelised layers.",13],
+["Gourmet Bites","Truffle Croissant","Buttery, laminated, shaved truffle.",14],
+["Gourmet Bites","Burrata Toast","Sourdough, heirloom tomato, olive oil.",15]];
+const cats=["All",...new Set(MENU.map(m=>m[0]))];let cat="All";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function drawMenu(){$('#tabs').innerHTML=cats.map(c=>`<button class="${c==cat?'on':''}" data-c="${c}">${c}</button>`).join('');
+$('#items').innerHTML=MENU.filter(m=>cat=="All"||m[0]==cat).map((m,i)=>`<div class="it rv"><div class="ph" style="min-height:${i%2?300:400}px"><span>Photo · ${m[1]}</span></div><h3>${m[1]}<span>$${m[3]}</span></h3><small>${m[0]}</small><p>${m[2]}</p></div>`).join('');
+gsap.from('.it',{opacity:0,y:30,stagger:.07,duration:.7});}
+$('#tabs').onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;drawMenu()}};
+$('#gl2').innerHTML=[[1,7,460],[8,5,460],[1,4,320],[5,8,320],[3,10,420]].map((g,i)=>`<div class="ph rv" style="grid-column:${g[0]}/span ${g[1]};min-height:${g[2]}px;margin-top:${i%2?30:0}px"><span>Gallery ${i+1}</span></div>`).join('');
+/* routing */
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function route(){const id=($$('.pg').some(p=>p.id==location.hash.slice(1))&&location.hash.slice(1))||'home';
+$$('.pg').forEach(p=>p.classList.toggle('on',p.id==id));$$('.links a').forEach(a=>a.classList.toggle('on',a.hash=='#'+id));
+$('#lk').classList.remove('o');scrollTo(0,0);if(id=='menu')drawMenu();
+if(!reduce)gsap.fromTo('#'+id,{opacity:0,y:24},{opacity:1,y:0,duration:.9});
+cv.style.opacity=(id=='home'||id=='experience')?1:.12;target=id=='experience'?0:1.7;
+setTimeout(()=>$$('.rv').forEach(e=>io.observe(e)),50);}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
+addEventListener('hashchange',route);
+addEventListener('scroll',()=>$('#nv').classList.toggle('s',scrollY>40));
+$('#bg').onclick=()=>$('#lk').classList.toggle('o');
+$('#rf').onsubmit=e=>{e.preventDefault();e.target.style.display='none';$('#rok').style.display='block'};
+$('#cf').onsubmit=e=>{e.preventDefault();$('#cok').style.display='block'};
+$$('.mag').forEach(b=>{b.onmousemove=e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`};b.onmouseleave=()=>b.style.transform=''});
+/* 3D scene */
+const cv=$('#gl'),mobile=innerWidth<820;let target=1.7;
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:!mobile,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,50);C.position.set(0,.6,9);
+const ec=document.createElement('canvas');ec.width=512;ec.height=256;const x=ec.getContext('2d'),g=x.createLinearGradient(0,0,0,256);
+g.addColorStop(0,'#EEE6D9');g.addColorStop(.5,'#39251D');g.addColorStop(1,'#0c0a09');x.fillStyle=g;x.fillRect(0,0,512,256);
+x.fillStyle='#fff';[40,200,330,450].forEach(a=>x.fillRect(a,40,40,90));x.fillStyle='#B89A70';x.fillRect(100,150,120,14);
+const et=new THREE.CanvasTexture(ec);et.mapping=THREE.EquirectangularReflectionMapping;S.environment=new THREE.PMREMGenerator(R).fromEquirectangular(et).texture;
+S.add(new THREE.AmbientLight(0xffffff,.25));const dl=new THREE.DirectionalLight(0xffe2b8,1.6);dl.position.set(4,6,5);S.add(dl);
+const rim=new THREE.PointLight(0xb89a70,2,20);rim.position.set(-5,2,-3);S.add(rim);
+const G=new THREE.Group();S.add(G);
+const M=(c,m,r,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,metalness:m,roughness:r,envMapIntensity:1.2},o));
+const black=M(0x0b0a0a,.1,.12,{clearcoat:1,clearcoatRoughness:.05}),gold=M(0xb89a70,1,.22),chrome=M(0xffffff,1,.04);
+const cup=new THREE.Group(),pts=[[0,0],[.5,0],[.7,.15],[1,.7],[1.12,1.15],[1.1,1.2],[1.02,1.2],[.95,1.1],[.85,.6],[.55,.25],[0,.2]].map(p=>new THREE.Vector2(p[0],p[1]));
+cup.add(new THREE.Mesh(new THREE.LatheGeometry(pts,64),Object.assign(black,{side:THREE.DoubleSide})));
+const rimM=new THREE.Mesh(new THREE.TorusGeometry(1.06,.025,16,64),gold);rimM.rotation.x=Math.PI/2;rimM.position.y=1.2;cup.add(rimM);
+const hd=new THREE.Mesh(new THREE.TorusGeometry(.42,.07,16,32,Math.PI*1.2),black);hd.position.set(1.15,.75,0);hd.rotation.z=-Math.PI/2.4;cup.add(hd);
+const sau=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.2,.14,64),black);sau.position.y=-.1;cup.add(sau);
+const sr=new THREE.Mesh(new THREE.TorusGeometry(1.7,.02,12,64),gold);sr.rotation.x=Math.PI/2;sr.position.y=-.03;cup.add(sr);
+const cof=new THREE.Mesh(new THREE.CircleGeometry(.96,48),M(0x2a1208,0,.05,{clearcoat:1}));cof.rotation.x=-Math.PI/2;cof.position.y=1.0;cup.add(cof);
+cup.position.y=-.6;G.add(cup);
+const sph=new THREE.Mesh(new THREE.SphereGeometry(.55,48,48),chrome);sph.position.set(-2.2,1.4,.6);G.add(sph);
+const bean=new THREE.Group(),bm=new THREE.Mesh(new THREE.SphereGeometry(.5,48,48),chrome);bm.scale.set(1,1.4,.7);bean.add(bm);
+const gr=new THREE.Mesh(new THREE.BoxGeometry(.04,1.3,.7),M(0x111111,0,.4));gr.position.z=.02;bean.add(gr);bean.position.set(2.3,2.0,-.5);G.add(bean);
+const rings=[0,1].map(i=>{const r=new THREE.Mesh(new THREE.TorusGeometry(2.3+i*.7,.03,16,96),M(0xdde6ee,.2,0,{transparent:true,opacity:.3}));r.position.y=.6;G.add(r);return r});
+const gm=new THREE.Mesh(new THREE.SphereGeometry(.4,32,32),M(0xffffff,0,0,{transparent:true,opacity:.18}));gm.position.set(2.2,-1.1,.8);G.add(gm);
+const curve=new THREE.CatmullRomCurve3([[-2.8,-1.6,0],[-1.6,-.4,1.2],[-.4,-1.4,-.6],[1,-.2,1],[2.6,-1.8,0]].map(p=>new THREE.Vector3(...p)));
+const rib=new THREE.Mesh(new THREE.TubeGeometry(curve,80,.1,12),M(0x1c0c06,0,.08,{clearcoat:1}));G.add(rib);
+const N=mobile?150:400,pg=new THREE.BufferGeometry(),pa=new Float32Array(N*3);for(let i=0;i<N*3;i++)pa[i]=(Math.random()-.5)*10;pg.setAttribute('position',new THREE.BufferAttribute(pa,3));
+const P=new THREE.Points(pg,new THREE.PointsMaterial({color:0xb89a70,size:.03,transparent:true,opacity:.7}));G.add(P);
+const sc=document.createElement('canvas');sc.width=sc.height=64;const sx=sc.getContext('2d'),sg=sx.createRadialGradient(32,32,0,32,32,32);sg.addColorStop(0,'rgba(255,255,255,.5)');sg.addColorStop(1,'rgba(255,255,255,0)');sx.fillStyle=sg;sx.fillRect(0,0,64,64);
+const steam=[...Array(mobile?6:12)].map((_,i)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));s.userData.o=i/12;G.add(s);return s});
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}size();addEventListener('resize',size);
+const clk=new THREE.Clock();
+function loop(){requestAnimationFrame(loop);const t=reduce?0:clk.getElapsedTime(),k=mobile?.6:1;
+G.position.x+=((mobile?0:target)-G.position.x)*.05;G.scale.setScalar(k);
+G.rotation.y+=((mx*.8+scrollY*.002)-G.rotation.y)*.05;G.rotation.x+=((my*.3)-G.rotation.x)*.05;
+cup.position.y=-.6+Math.sin(t)*.12;sph.position.y=1.4+Math.sin(t*1.3)*.2;bean.rotation.y=t*.6;bean.rotation.z=t*.2;bean.position.y=2+Math.sin(t)*.15;
+rings[0].rotation.x=t*.3;rings[1].rotation.y=t*.4;rings[1].rotation.x=1+t*.1;P.rotation.y=t*.03;gm.position.y=-1.1+Math.sin(t*.8)*.2;rib.rotation.y=t*.15;
+steam.forEach(s=>{const u=(t*.12+s.userData.o)%1;s.position.set(Math.sin(u*9+s.userData.o*20)*.25,.5+u*2.6,0);s.scale.setScalar(.5+u*1.4);s.material.opacity=(1-u)*.6});
+C.position.x=mx*.6;C.lookAt(0,.4,0);R.render(S,C)}loop();
+/* loader */
+gsap.fromTo('#ld',{letterSpacing:'.2em'},{letterSpacing:'.5em',duration:1.4});
+gsap.to('#ld',{opacity:0,delay:1.5,duration:.8,onComplete:()=>$('#ld').remove()});
+route();
+</script>
+<script>
+/* DEMONSTRATION MENU — editable. [filter, category, name, description, price ₹]. Drop a photo at assets/menu/<slug>.webp and it replaces the artwork automatically. */
+const ITEMS=[
+['Coffee','Signature Coffee','Classic Cappuccino','Rich espresso, steamed milk and delicate milk foam.',190],
+['Coffee','Signature Coffee','Spanish Latte','Espresso blended with smooth, lightly sweetened milk.',230],
+['Coffee','Signature Coffee','Caramel Macchiato','Espresso layered with creamy milk and caramel.',240],
+['Coffee','Signature Coffee','Café Mocha','Espresso, chocolate and steamed milk.',230],
+['Coffee','Signature Coffee','Vanilla Latte','Smooth espresso with fragrant vanilla and milk.',220],
+['Coffee','Signature Coffee','Classic Americano','Rich espresso balanced with hot water.',160],
+['Cold Drinks','Cold Coffee','Classic Cold Coffee','Chilled coffee blended with creamy milk.',210],
+['Cold Drinks','Cold Coffee','Iced Spanish Latte','Espresso, milk and a refreshing chilled finish.',240],
+['Cold Drinks','Cold Coffee','Iced Mocha','Chilled espresso with chocolate and milk.',250],
+['Cold Drinks','Cold Coffee','Caramel Frappe','Blended coffee topped with a caramel finish.',270],
+['Cold Drinks','Cold Coffee','Hazelnut Iced Latte','Espresso with hazelnut and chilled milk.',250],
+['Coffee','Signature Beverages','Belgian Hot Chocolate','Dark, velvety chocolate served steaming hot.',230],
+['Coffee','Signature Beverages','Classic Masala Chai','Tea simmered with warming Indian spices and milk.',150],
+['Cold Drinks','Signature Beverages','Peach Iced Tea','Black tea chilled with sweet peach.',180],
+['Cold Drinks','Signature Beverages','Strawberry Milkshake','Thick, creamy milkshake with ripe strawberry.',230],
+['Cold Drinks','Signature Beverages','Chocolate Milkshake','Rich chocolate blended with cold milk and ice cream.',240],
+['Desserts','Desserts','Classic New York Cheesecake','Dense, creamy cheesecake on a buttery biscuit base.',280],
+['Desserts','Desserts','Chocolate Fudge Brownie','Warm, fudgy brownie with deep cocoa flavour.',220],
+['Desserts','Desserts','Classic Tiramisu','Coffee-soaked layers with mascarpone cream and cocoa.',290],
+['Desserts','Desserts','Lotus Biscoff Cheesecake','Caramelised biscuit cheesecake with a Biscoff finish.',310],
+['Desserts','Desserts','Chocolate Lava Cake','Warm chocolate cake with a molten centre.',260],
+['Desserts','Desserts','Butter Croissant','Flaky, golden, freshly baked butter croissant.',180],
+['Food','Gourmet Bites','Classic Garlic Bread','Toasted bread with garlic butter and herbs.',190],
+['Food','Gourmet Bites','Peri Peri French Fries','Crisp fries tossed in spicy peri peri seasoning.',200],
+['Food','Gourmet Bites','Grilled Veg Sandwich','Grilled vegetables and melted cheese on toasted bread.',230],
+['Food','Gourmet Bites','Paneer Tikka Sandwich','Spiced paneer tikka, grilled until golden.',280],
+['Food','Gourmet Bites','Margherita Pizza','Tomato, mozzarella and basil on a thin crust.',320],
+['Food','Gourmet Bites','Creamy Alfredo Pasta','Pasta in a silky white garlic-parmesan sauce.',330],
+['Food','Gourmet Bites','Arrabbiata Pasta','Pasta in a spicy tomato and garlic sauce.',320]];
+const PAL=[['#B89A70','#39251D'],['#c9a77c','#27151C'],['#8a5a3c','#171513'],['#d8c3a0','#39251D']];
+function art(kind,i){const[a,b]=PAL[i%4];const k={
+cup:`<ellipse cx="200" cy="232" rx="120" ry="16" fill="#0b0908"/><path d="M130 130h140l-14 80q-6 22-56 22t-56-22z" fill="#EEE6D9"/><ellipse cx="200" cy="130" rx="70" ry="12" fill="${a}"/><path d="M270 150q42 0 30 30t-38 22" fill="none" stroke="#EEE6D9" stroke-width="9"/><path d="M175 108q-12-22 0-42M208 110q-12-26 0-50" stroke="#EEE6D9" stroke-opacity=".45" fill="none" stroke-width="4"/>`,
+glass:`<ellipse cx="200" cy="240" rx="90" ry="12" fill="#0b0908"/><path d="M150 70h100l-12 166h-76z" fill="rgba(238,230,217,.16)" stroke="#EEE6D9" stroke-opacity=".6"/><path d="M158 130h84l-7 100h-70z" fill="${a}"/><path d="M160 175h80l-5 55h-70z" fill="${b}"/><path d="M225 30l-12 120" stroke="#EEE6D9" stroke-width="6"/><circle cx="180" cy="150" r="9" fill="#EEE6D9" fill-opacity=".6"/>`,
+plate:`<ellipse cx="200" cy="215" rx="150" ry="42" fill="#0b0908" fill-opacity=".6"/><ellipse cx="200" cy="200" rx="140" ry="40" fill="#EEE6D9"/><ellipse cx="200" cy="198" rx="100" ry="26" fill="#d9cfbf"/><path d="M130 192q70-96 140 0z" fill="${a}"/><path d="M150 186q50-52 100 0" fill="none" stroke="${b}" stroke-width="7"/>`}[kind];
+return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${k}</svg>`}
+const slug=n=>n.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
+const kindOf=f=>f=='Coffee'?'cup':f=='Cold Drinks'?'glass':'plate';
+const tile=(n,f,i,cls='')=>`<div class="tile ${cls}" role="img" aria-label="${n} — illustrative artwork">${art(kindOf(f),i)}<img src="assets/menu/${slug(n)}.webp" alt="${n}" loading="lazy" onerror="this.remove()"></div>`;
+const FILTERS=['All','Coffee','Cold Drinks','Desserts','Food'];let flt='All';
+drawMenu=function(){$('#tabs').innerHTML=FILTERS.map(c=>`<button class="${c==flt?'on':''}" data-c="${c}">${c}</button>`).join('');
+$('#items').innerHTML=ITEMS.filter(m=>flt=='All'||m[0]==flt).map((m,i)=>`<div class="it rv in">${tile(m[2],m[0],i)}<h3>${m[2]}<span class="pr">₹${m[4]}</span></h3><small>${m[1]}</small><p>${m[3]}</p></div>`).join('');
+if(!reduce)gsap.from('.it',{opacity:0,y:30,stagger:.05,duration:.6})};
+$('#tabs').onclick=e=>{if(e.target.dataset.c){flt=e.target.dataset.c;drawMenu()}};
+$('#menu .lbl').textContent='Demonstration menu · sample items and prices (₹) until confirmed by the owner';
+/* gallery: 12 tiles */
+const GAL=['Espresso close-up','Latte art','Pastry display','Cheesecake','Marble table','Iced coffee','Sandwich','Pasta','Interior seating','Coffee preparation','Table setting','Cup details'];
+$('#gl2').innerHTML=GAL.map((n,i)=>{const sp=[[1,7],[8,5],[1,4],[5,4],[9,4],[1,5],[6,7],[1,6],[7,6],[1,4],[5,4],[9,4]][i];return `<div class="rv in" style="grid-column:${sp[0]}/span ${sp[1]};margin-top:${i%3==1?40:0}px">${tile(n,['Coffee','Coffee','Desserts','Desserts','Coffee','Cold Drinks','Food','Food','Coffee','Coffee','Food','Coffee'][i],i,'t')}<small class="lbl" style="display:block;margin-top:8px">${n}</small></div>`}).join('');
+/* homepage sections */
+const EX=[['Coffee Moments','Slow mornings and carefully pulled espresso, made to be savoured.','Coffee'],['Gourmet Indulgence','Pastries, pasta and plated desserts crafted with care.','Food'],['Beautiful Gatherings','Marble tables and warm light for conversations that linger.','Desserts']];
+const feat=ITEMS.filter(m=>['Spanish Latte','Classic Tiramisu','Iced Mocha'].includes(m[2]));
+$('#homeX').innerHTML=`<div class="pad"><div class="lbl">Featured signature</div><h2 class="rv in" style="margin-bottom:40px">Popular at the bar.</h2><div class="cards">${feat.map((m,i)=>`<div class="c">${tile(m[2],m[0],i+2)}<h3>${m[2]}</h3><p>${m[3]}</p><p class="pr" style="margin-top:10px">₹${m[4]}</p></div>`).join('')}</div><p style="margin-top:30px"><a class="btn" href="#menu">View the full demonstration menu</a></p></div>
+<div class="light pad"><div class="lbl">The experience</div><h2 style="margin-bottom:40px">Three ways to linger.</h2><div class="cards">${EX.map((e,i)=>`<div class="c" style="border-color:#cfc4b2">${tile(e[0],e[2],i,'')}<h3>${e[0]}</h3><p style="color:#5a5249">${e[1]}</p></div>`).join('')}</div></div>
+<div class="pad"><div class="lbl">Gallery preview</div><div class="cards" style="grid-template-columns:repeat(4,1fr);margin:30px 0">${[0,1,3,5].map(i=>`<div>${tile(GAL[i],['Coffee','Coffee','Desserts','Cold Drinks'][[0,1,3,5].indexOf(i)],i)}</div>`).join('')}</div><a class="btn" href="#gallery">Open the gallery</a></div>
+<div class="ox pad" style="text-align:center"><div class="lbl">Reservations</div><h2 style="margin:20px 0 30px">Your table is waiting.</h2><a class="btn f" href="#reserve">Reserve a table</a><p style="color:var(--gr);margin-top:50px">Location, hours, phone and email will be added once verified by the owner. · <a href="#contact" style="color:var(--au)">Contact</a></p></div>`;
+/* experience page cards */
+$('#experience .pad').insertAdjacentHTML('beforeend',`<div class="cards" style="text-align:left;position:relative;background:var(--ob);padding:20px">${EX.map((e,i)=>`<div class="c">${tile(e[0],e[2],i+1)}<h3>${e[0]}</h3><p>${e[1]}</p></div>`).join('')}</div>`);
+$('#experience .pad div:last-of-type').previousElementSibling;
+/* fill remaining art blocks (story, contact, campaign) */
+$$('.ph').forEach((p,i)=>{if(p.querySelector('svg'))return;const s=p.querySelector('span');if(s)s.textContent=s.textContent.replace('Photography slot · ','').replace('Photo · ','');p.insertAdjacentHTML('afterbegin',art(['cup','plate','glass'][i%3],i))});
+/* validation */
+const rf=$('#rf');rf.querySelector('input[type=tel]').required=true;rf.querySelector('input[type=tel]').pattern='[0-9+ ()\\-]{8,}';
+rf.querySelector('input[type=date]').min=new Date().toISOString().slice(0,10);
+$$('input,textarea').forEach(el=>el.addEventListener('invalid',()=>el.style.borderColor='#e0a38f'));
+</script></body></html>
